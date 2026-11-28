@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -15,6 +16,64 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { applyStoredTheme } from "@/lib/theme";
 import { supabase } from "@/integrations/supabase/client";
+
+type MetaPixel = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[][];
+  push?: (...args: unknown[]) => void;
+  loaded?: boolean;
+  version?: string;
+};
+
+declare global {
+  interface Window {
+    fbq?: MetaPixel;
+    _fbq?: MetaPixel;
+    __doceSonhoMetaPixelInitialized?: boolean;
+  }
+}
+
+const META_PIXEL_ID = "1039341545860668";
+
+function MetaPixelTracker() {
+  const locationHref = useRouterState({ select: (state) => state.location.href });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (!window.fbq) {
+      const pixel = ((...args: unknown[]) => {
+        if (pixel.callMethod) pixel.callMethod(...args);
+        else pixel.queue?.push(args);
+      }) as MetaPixel;
+
+      pixel.queue = [];
+      pixel.loaded = true;
+      pixel.version = "2.0";
+      pixel.push = pixel;
+      window.fbq = window._fbq = pixel;
+
+      if (!document.getElementById("facebook-jssdk")) {
+        const script = document.createElement("script");
+        script.id = "facebook-jssdk";
+        script.async = true;
+        script.src = "https://connect.facebook.net/en_US/fbevents.js";
+        document.head.appendChild(script);
+      }
+    }
+
+    if (!window.__doceSonhoMetaPixelInitialized) {
+      window.fbq("init", META_PIXEL_ID);
+      window.__doceSonhoMetaPixelInitialized = true;
+    }
+
+    // Registra visualizações das telas do app, inclusive na navegação SPA.
+    // Compras continuam sendo registradas exclusivamente pela confirmação da Hotmart.
+    window.fbq("track", "PageView");
+  }, [locationHref]);
+
+  return null;
+}
 
 function NotFoundComponent() {
   return (
@@ -131,6 +190,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const locationHref = useRouterState({ select: (state) => state.location.href });
   useEffect(() => {
     applyStoredTheme();
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -143,6 +203,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <MetaPixelTracker />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" />
