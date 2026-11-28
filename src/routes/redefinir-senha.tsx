@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,8 +16,6 @@ export const Route = createFileRoute("/redefinir-senha")({
       { name: "description", content: "Crie uma nova senha para sua conta do Doce Sonho." },
       { property: "og:title", content: "Redefinir senha · Doce Sonho" },
       { property: "og:description", content: "Crie uma nova senha." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Redefinir,
@@ -25,23 +23,21 @@ export const Route = createFileRoute("/redefinir-senha")({
 
 function Redefinir() {
   const navigate = useNavigate();
-  const hash = useRouterState({ select: state => state.location.hash });
   const [ready, setReady] = useState<boolean | null>(null);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    let active = true;
-    if (new URLSearchParams(hash.replace(/^#/, "")).get("type") !== "recovery") {
-      setReady(false);
-      return;
-    }
-    void supabase.auth.getUser().then(({ data, error }) => {
-      if (active) setReady(!error && !!data.user);
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") setReady(true);
     });
-    return () => { active = false; };
-  }, [hash]);
+    const t = setTimeout(async () => {
+      const { data: d } = await supabase.auth.getSession();
+      setReady((r) => r ?? !!d.session);
+    }, 800);
+    return () => { data.subscription.unsubscribe(); clearTimeout(t); };
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();

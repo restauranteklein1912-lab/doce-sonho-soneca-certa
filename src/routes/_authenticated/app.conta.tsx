@@ -19,12 +19,9 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { BabyForm } from "@/components/app/BabyForm";
 import { PageTitle } from "@/components/app/States";
 import { s } from "@/i18n/strings";
-import { planSearch } from "@/lib/access";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/conta")({
-  validateSearch: planSearch,
-  head: () => pageHead(s.account.title),
+  head: () => ({ meta: [{ title: "Conta · Doce Sonho" }] }),
   component: Conta,
 });
 
@@ -55,9 +52,8 @@ function Conta() {
 
   async function saveName(e: React.FormEvent) {
     e.preventDefault();
-    if (!profile) return;
     setBusy("name");
-    const { error } = await supabase.from("profiles").update({ display_name: name.trim().slice(0, 60) }).eq("id", profile.id);
+    const { error } = await supabase.from("profiles").update({ display_name: name.trim().slice(0, 60) }).eq("id", profile!.id);
     setBusy(null);
     if (error) toast.error(s.common.error); else { toast.success(s.common.saved); refresh(); }
   }
@@ -67,7 +63,7 @@ function Conta() {
     setBusy("pw");
     const check = await supabase.auth.signInWithPassword({ email, password: cur });
     if (check.error) { setBusy(null); toast.error(s.account.wrongPassword); return; }
-    const { error } = await supabase.auth.updateUser({ password: pw, current_password: cur });
+    const { error } = await supabase.auth.updateUser({ password: pw });
     setBusy(null);
     if (error) toast.error(error.message); else { toast.success(s.account.passwordChanged); setCur(""); setPw(""); }
   }
@@ -87,7 +83,6 @@ function Conta() {
     setBusy("del");
     try {
       await del();
-      await qc.cancelQueries();
       qc.clear();
       await supabase.auth.signOut();
       navigate({ to: "/entrar", replace: true });
@@ -104,7 +99,7 @@ function Conta() {
       <Section id="plano" title={s.account.plan}>
         {requestedPlan && !premium && (
           <p className="rounded-xl bg-sky p-3 text-sm text-sky-foreground">
-            {s.account.chosenPlan(requestedPlan)}
+            Você escolheu o plano {requestedPlan}. Confira a opção abaixo e continue para o checkout quando estiver pronto.
           </p>
         )}
         <div className="flex flex-wrap items-center justify-between gap-3">

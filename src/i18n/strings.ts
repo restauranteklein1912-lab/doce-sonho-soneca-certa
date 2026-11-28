@@ -31,7 +31,6 @@ export const s = {
     darkMode: "Modo escuro",
   },
   nav: {
-    admin: "Administração",
     home: "Início",
     diary: "Diário",
     feeding: "Alimentação",
@@ -45,8 +44,6 @@ export const s = {
     calculator: "Calculadora",
   },
   auth: {
-    salesRedirect: "Redirecionando para a página oficial do Doce Sonho…",
-    salesFallback: "Clique aqui se não for redirecionado.",
     loginTitle: "Entrar",
     loginSubtitle: "Acesse sua conta do Doce Sonho.",
     signupTitle: "Criar conta",
@@ -224,7 +221,6 @@ export const s = {
     ],
   },
   account: {
-    chosenPlan: (plan: string) => `Você escolheu o plano ${plan}. Confira a opção abaixo e continue para o checkout quando estiver pronto.`,
     title: "Conta",
     profile: "Perfil",
     displayName: "Nome de exibição",
@@ -260,21 +256,6 @@ export const s = {
     viewAccount: "Ver minha conta",
   },
   notFound: "Página não encontrada.",
-  admin: {
-    title: "Administração",
-    description: "Consulta de contas e acesso ao Doce Sonho.",
-    denied: "Acesso restrito à administração.",
-    users: "Usuários",
-    total: (n: number) => `${n} contas`,
-    name: "Nome",
-    email: "E-mail",
-    created: "Cadastro",
-    access: "Acesso",
-    empty: "Nenhuma conta encontrada.",
-    previous: "Página anterior",
-    next: "Próxima página",
-    page: (n: number) => `Página ${n}`,
-  },
   goHome: "Voltar ao início",
 };
 

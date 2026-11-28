@@ -6,7 +6,6 @@ import { ALL_CONTENT, isArticleFree } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Paywall } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/biblioteca/$slug")({
   loader: ({ params }) => {
@@ -14,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/app/biblioteca/$slug")({
     if (!article) throw notFound();
     return { article };
   },
-  head: ({ loaderData }) => pageHead(loaderData?.article.title ?? s.library.title, loaderData?.article.summary ?? s.tagline),
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.article.title ?? s.library.title} · Doce Sonho` }] }),
   notFoundComponent: () => <p className="p-6 text-center">{s.notFound}</p>,
   component: Artigo,
 });

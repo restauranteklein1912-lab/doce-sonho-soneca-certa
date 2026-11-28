@@ -30,9 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Content routes use shared leaf-page metadata with unique titles and descriptions; root metadata is not a substitute for leaf metadata.
-- Administrative reads must check `has_role` through the authenticated caller's client before importing the privileged client; expose only paginated account metadata, never baby or health records, to preserve privacy.
-- Resolve member navigation after the persisted session is validated; keep password recovery on a public app route and preserve the separate sales destination for visitors.
 - All UI copy lives in `src/i18n/strings.ts` (library articles in `src/lib/content.ts`) so the app can be translated; never hardcode interface text in components.
 - Premium limits are enforced in the database (RLS + `is_premium()` + baby-limit trigger); UI gating in `src/config.ts` is only presentation.
 - Hotmart webhook is the TanStack server route `/api/public/hotmart-webhook` (not an Edge Function), verified by the `HOTMART_HOTTOK` secret.

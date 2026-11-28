@@ -15,10 +15,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Empty, ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/diario")({
-  head: () => pageHead(s.diary.title),
+  head: () => ({ meta: [{ title: "Diário do sono · Doce Sonho" }] }),
   component: Diario,
 });
 

@@ -11,10 +11,9 @@ import { Input } from "@/components/ui/input";
 import { ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { Paywall } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/rotina")({
-  head: () => pageHead(s.routine.title, s.routine.subtitle),
+  head: () => ({ meta: [{ title: "Rotina do bebê · Doce Sonho" }] }),
   component: Rotina,
 });
 

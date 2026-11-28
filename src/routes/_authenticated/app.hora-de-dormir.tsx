@@ -10,10 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Empty, ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { Paywall } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/hora-de-dormir")({
-  head: () => pageHead(s.nav.bedtime, s.bedtime.subtitle),
+  head: () => ({ meta: [{ title: "Hora de dormir · Doce Sonho" }] }),
   component: HoraDeDormir,
 });
 

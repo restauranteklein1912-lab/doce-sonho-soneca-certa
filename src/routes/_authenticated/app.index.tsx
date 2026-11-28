@@ -9,10 +9,9 @@ import { ageInMonths, formatDuration, overlapMinutes, refForAge } from "@/lib/sl
 import { Button } from "@/components/ui/button";
 import { ErrorState, Loading } from "@/components/app/States";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/")({
-  head: () => pageHead(s.nav.home),
+  head: () => ({ meta: [{ title: "Início · Doce Sonho" }] }),
   component: Inicio,
 });
 

@@ -13,7 +13,6 @@ type Ctx = {
   email: string;
   profile: Profile | null;
   premium: boolean;
-  admin: boolean;
   babies: Baby[];
   baby: Baby | null;
   setBabyId: (id: string) => void;
@@ -37,15 +36,13 @@ export function useAppDataQuery() {
       if (ue || !u.user) throw ue ?? new Error("no user");
       const { error: reconcileError } = await supabase.rpc("reconcile_my_premium");
       if (reconcileError) throw reconcileError;
-      const [p, b, role] = await Promise.all([
+      const [p, b] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", u.user.id).maybeSingle(),
         supabase.from("babies").select("*").eq("user_id", u.user.id).order("created_at"),
-        supabase.rpc("has_role", { _user_id: u.user.id, _role: "admin" }),
       ]);
       if (p.error) throw p.error;
       if (b.error) throw b.error;
-      if (role.error) throw role.error;
-      return { userId: u.user.id, email: u.user.email ?? "", profile: p.data, babies: b.data ?? [], admin: role.data === true };
+      return { userId: u.user.id, email: u.user.email ?? "", profile: p.data, babies: b.data ?? [] };
     },
   });
 }
@@ -53,7 +50,7 @@ export function useAppDataQuery() {
 export function AppDataProvider({ data, children }: { data: NonNullable<ReturnType<typeof useAppDataQuery>["data"]>; children: ReactNode }) {
   const qc = useQueryClient();
   const [babyId, setBabyIdState] = useState<string | null>(null);
-  const premium = data.admin || isPremiumProfile(data.profile);
+  const premium = isPremiumProfile(data.profile);
   const previousPremium = useRef(premium);
   useEffect(() => {
     if (previousPremium.current !== premium) {
@@ -75,14 +72,13 @@ export function AppDataProvider({ data, children }: { data: NonNullable<ReturnTy
       userId: data.userId,
       email: data.email,
       profile: data.profile,
-      premium,
-      admin: data.admin,
+      premium: isPremiumProfile(data.profile),
       babies: data.babies,
       baby,
       setBabyId,
       refresh: () => qc.invalidateQueries({ queryKey: ["app-data"] }),
     };
-  }, [data, babyId, qc, premium]);
+  }, [data, babyId, qc]);
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;
 }
 

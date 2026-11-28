@@ -11,10 +11,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PageTitle } from "@/components/app/States";
 import { Paywall, PremiumBadge } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
-import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/sons")({
-  head: () => pageHead(s.sounds.title, s.sounds.subtitle),
+  head: () => ({ meta: [{ title: "Sons relaxantes · Doce Sonho" }] }),
   component: Sons,
 });
 
