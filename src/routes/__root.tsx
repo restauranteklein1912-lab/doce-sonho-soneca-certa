@@ -63,13 +63,13 @@ function MetaPixelTracker() {
     }
 
     if (!window.__doceSonhoMetaPixelInitialized) {
-      window.fbq("init", META_PIXEL_ID);
+      window.fbq?.("init", META_PIXEL_ID);
       window.__doceSonhoMetaPixelInitialized = true;
     }
 
     // Registra visualizações das telas do app, inclusive na navegação SPA.
     // Compras continuam sendo registradas exclusivamente pela confirmação da Hotmart.
-    window.fbq("track", "PageView");
+    window.fbq?.("track", "PageView");
   }, [locationHref]);
 
   return null;
@@ -190,7 +190,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const locationHref = useRouterState({ select: (state) => state.location.href });
   useEffect(() => {
     applyStoredTheme();
     const { data } = supabase.auth.onAuthStateChange((event) => {
