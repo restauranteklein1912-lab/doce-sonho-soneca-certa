@@ -13,9 +13,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Empty, ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { s } from "@/i18n/strings";
+import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/alimentacao")({
-  head: () => ({ meta: [{ title: "Diário de alimentação · Doce Sonho" }] }),
+  head: () => pageHead(s.nav.feeding),
   component: Alimentacao,
 });
 
@@ -83,7 +84,7 @@ function Alimentacao() {
       </ul></section>)}
     </div>}
     {editing&&baby&&<FeedingDialog babyId={baby.id} row={editing==="new"?null:editing} onClose={()=>setEditing(null)} onSaved={()=>{setEditing(null);setRefresh(x=>x+1);}}/>}
-    <AlertDialog open={!!deleting} onOpenChange={v=>!v&&setDeleting(null)}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir este registro?</AlertDialogTitle><AlertDialogDescription>Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>{s.common.cancel}</AlertDialogCancel><AlertDialogAction onClick={remove}>Excluir</AlertDialogAction></AlertDialogFooter></AlertDialog>
+    <AlertDialog open={!!deleting} onOpenChange={v=>!v&&setDeleting(null)}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir este registro?</AlertDialogTitle><AlertDialogDescription>Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>{s.common.cancel}</AlertDialogCancel><AlertDialogAction onClick={remove}>Excluir</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
   </div>;
 }
 

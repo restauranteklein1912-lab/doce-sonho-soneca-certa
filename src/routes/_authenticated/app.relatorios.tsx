@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Empty, ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { Paywall, PremiumBadge } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
+import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/relatorios")({
-  head: () => ({ meta: [{ title: "Relatórios · Doce Sonho" }] }),
+  head: () => pageHead(s.reports.title),
   component: Relatorios,
 });
 

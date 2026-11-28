@@ -9,11 +9,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Empty, ErrorState, Loading, PageTitle } from "@/components/app/States";
 import { s } from "@/i18n/strings";
+import { pageHead } from "@/lib/metadata";
 import { useAppData } from "@/lib/app-data";
 import { Paywall } from "@/components/app/Paywall";
 
 export const Route = createFileRoute("/_authenticated/app/cuidador")({
-  head: () => ({ meta: [{ title: "Cuidador · Doce Sonho" }] }),
+  head: () => pageHead(s.nav.caregiver, s.caregiver.subtitle),
   component: Cuidador,
 });
 

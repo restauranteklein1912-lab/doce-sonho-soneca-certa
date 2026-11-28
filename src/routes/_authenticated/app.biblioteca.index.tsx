@@ -8,9 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Empty, PageTitle } from "@/components/app/States";
 import { PremiumBadge } from "@/components/app/Paywall";
 import { s } from "@/i18n/strings";
+import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/_authenticated/app/biblioteca/")({
-  head: () => ({ meta: [{ title: "Biblioteca · Doce Sonho" }] }),
+  head: () => pageHead(s.library.title),
   component: Biblioteca,
 });
 

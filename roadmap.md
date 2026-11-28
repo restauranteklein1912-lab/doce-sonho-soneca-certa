@@ -1,4 +1,9 @@
 # Correção da integração Hotmart
+- [x] Recuperar acesso interno preservando a página de vendas e a sessão.
+- [x] Expor consulta administrativa segura usando a permissão existente, sem mudar dados.
+- [x] Testar acesso, sessão e bloqueio de usuários comuns; entregar relatório sem publicar.
+- [x] Auditar todos os redirecionamentos e fluxos de autenticação para aplicar a mesma regra de acesso.
+- [ ] Validar cadastro por confirmação de e-mail e login por senha: depende do fluxo na caixa de e-mail e de credenciais não fornecidas; sessão real e validação dos formulários foram verificadas.
 - [x] Confirmar estado da cliente, segurança e possíveis causas do HTTP 200.
 - [x] Aplicar processamento atômico, registro de eventos e recuperação de compras pendentes.
 - [x] Atualizar o acesso no aplicativo sem novo login.

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Apple, BarChart3, BookOpen, CalendarClock, Heart, Home, ListChecks, Menu, Music, NotebookPen, UserRound } from "lucide-react";
+import { Apple, BarChart3, BookOpen, CalendarClock, Heart, Home, ListChecks, Menu, Music, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
 import { AppDataProvider, useAppData, useAppDataQuery } from "@/lib/app-data";
 import { Logo } from "@/components/app/Logo";
 import { Disclaimer } from "@/components/app/Footer";
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ageLabel } from "@/lib/sleep";
 import { s } from "@/i18n/strings";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({ meta: [{ title: "Doce Sonho" }, { name: "robots", content: "noindex" }] }),
@@ -42,12 +43,12 @@ function AppLayout() {
 }
 
 function Shell() {
-  const { premium, babies, setBabyId, refresh } = useAppData();
+  const { premium, admin, babies, setBabyId, refresh } = useAppData();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
-  if (!premium && !pathname.startsWith("/app/conta")) {
+  if (!premium && !pathname.startsWith("/app/conta") && pathname !== "/app/admin") {
     return <SubscriptionGate />;
   }
-  if (premium && babies.length === 0) {
+  if (premium && babies.length === 0 && !pathname.startsWith("/app/conta") && pathname !== "/app/admin") {
     return (
       <div className="flex min-h-screen flex-col">
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10">
@@ -68,6 +69,7 @@ function Shell() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/app" aria-label={s.nav.home}><Logo /></Link>
           <BabySwitcher />
+          {admin && <Button asChild variant="ghost" size="icon"><Link to="/app/admin" aria-label={s.nav.admin}><ShieldCheck /></Link></Button>}
         </div>
         <nav aria-label="Principal" className="mx-auto hidden max-w-5xl gap-1 overflow-x-auto px-4 pb-2 md:flex">
           {NAV.map((n) => (
@@ -103,6 +105,7 @@ function BabySwitcher() {
 }
 
 function MobileNav() {
+  const { admin } = useAppData();
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (r) => r.location.pathname });
   const main = NAV.slice(0, 4);
@@ -121,9 +124,9 @@ function MobileNav() {
             </li>
           ))}
           <li>
-            <button onClick={() => setOpen(true)} className={`flex w-full flex-col items-center gap-0.5 py-2.5 text-[11px] ${restActive ? "font-bold text-primary-strong" : "text-muted-foreground"}`}>
+            <Button variant="ghost" onClick={() => setOpen(true)} className={`flex h-auto w-full flex-col items-center gap-0.5 rounded-none py-2.5 text-[11px] ${restActive ? "font-bold text-primary-strong" : "text-muted-foreground"}`}>
               <Menu className="h-5 w-5" aria-hidden /> {s.common.more}
-            </button>
+            </Button>
           </li>
         </ul>
       </nav>
@@ -131,6 +134,7 @@ function MobileNav() {
         <SheetContent side="bottom" className="rounded-t-3xl">
           <SheetHeader><SheetTitle>{s.common.more}</SheetTitle></SheetHeader>
           <ul className="mt-4 grid grid-cols-2 gap-2 pb-4">
+            {admin && <li><Link to="/app/admin" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-2xl bg-muted p-4 text-sm font-semibold"><ShieldCheck className="h-5 w-5" aria-hidden />{s.nav.admin}</Link></li>}
             {rest.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-2xl bg-muted p-4 text-sm font-semibold data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
