@@ -14,12 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      feeding_logs: {
-        Row: { id: string; user_id: string; baby_id: string; kind: string; started_at: string; duration_minutes: number | null; breast_side: string | null; left_minutes: number | null; right_minutes: number | null; amount_ml: number | null; food: string | null; reaction: string | null; notes: string | null; created_at: string }
-        Insert: { id?: string; user_id?: string; baby_id: string; kind: string; started_at?: string; duration_minutes?: number | null; breast_side?: string | null; left_minutes?: number | null; right_minutes?: number | null; amount_ml?: number | null; food?: string | null; reaction?: string | null; notes?: string | null; created_at?: string }
-        Update: { id?: string; user_id?: string; baby_id?: string; kind?: string; started_at?: string; duration_minutes?: number | null; breast_side?: string | null; left_minutes?: number | null; right_minutes?: number | null; amount_ml?: number | null; food?: string | null; reaction?: string | null; notes?: string | null; created_at?: string }
-        Relationships: [{ foreignKeyName: "feeding_logs_baby_id_fkey"; columns: ["baby_id"]; isOneToOne: false; referencedRelation: "babies"; referencedColumns: ["id"] }]
-      }
       babies: {
         Row: {
           birth_date: string
@@ -165,6 +159,65 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      feeding_logs: {
+        Row: {
+          amount_ml: number | null
+          baby_id: string
+          breast_side: string | null
+          created_at: string
+          duration_minutes: number | null
+          food: string | null
+          id: string
+          kind: string
+          left_minutes: number | null
+          notes: string | null
+          reaction: string | null
+          right_minutes: number | null
+          started_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_ml?: number | null
+          baby_id: string
+          breast_side?: string | null
+          created_at?: string
+          duration_minutes?: number | null
+          food?: string | null
+          id?: string
+          kind: string
+          left_minutes?: number | null
+          notes?: string | null
+          reaction?: string | null
+          right_minutes?: number | null
+          started_at?: string
+          user_id?: string
+        }
+        Update: {
+          amount_ml?: number | null
+          baby_id?: string
+          breast_side?: string | null
+          created_at?: string
+          duration_minutes?: number | null
+          food?: string | null
+          id?: string
+          kind?: string
+          left_minutes?: number | null
+          notes?: string | null
+          reaction?: string | null
+          right_minutes?: number | null
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feeding_logs_baby_id_fkey"
+            columns: ["baby_id"]
+            isOneToOne: false
+            referencedRelation: "babies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       hotmart_events: {
         Row: {
