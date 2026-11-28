@@ -13,7 +13,6 @@ type Ctx = {
   email: string;
   profile: Profile | null;
   premium: boolean;
-  isAdmin: boolean;
   babies: Baby[];
   baby: Baby | null;
   setBabyId: (id: string) => void;
@@ -22,8 +21,7 @@ type Ctx = {
 
 const AppDataContext = createContext<Ctx | null>(null);
 
-export function isPremiumProfile(p: Profile | null | undefined, isAdmin = false) {
-  if (isAdmin) return true;
+export function isPremiumProfile(p: Profile | null | undefined) {
   if (!p?.is_premium) return false;
   return !p.premium_until || new Date(p.premium_until).getTime() > Date.now();
 }
@@ -31,23 +29,20 @@ export function isPremiumProfile(p: Profile | null | undefined, isAdmin = false)
 export function useAppDataQuery() {
   return useQuery({
     queryKey: ["app-data"],
-    refetchInterval: (query) => isPremiumProfile(query.state.data?.profile, query.state.data?.isAdmin) ? 60000 : 15000,
+    refetchInterval: (query) => isPremiumProfile(query.state.data?.profile) ? 60000 : 15000,
     refetchOnWindowFocus: "always",
     queryFn: async () => {
       const { data: u, error: ue } = await supabase.auth.getUser();
       if (ue || !u.user) throw ue ?? new Error("no user");
       const { error: reconcileError } = await supabase.rpc("reconcile_my_premium");
       if (reconcileError) throw reconcileError;
-      const [p, b, r] = await Promise.all([
+      const [p, b] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", u.user.id).maybeSingle(),
         supabase.from("babies").select("*").eq("user_id", u.user.id).order("created_at"),
-        supabase.from("user_roles").select("role").eq("user_id", u.user.id),
       ]);
       if (p.error) throw p.error;
       if (b.error) throw b.error;
-      if (r.error) throw r.error;
-      const isAdmin = (r.data ?? []).some((row) => row.role === "admin");
-      return { userId: u.user.id, email: u.user.email ?? "", profile: p.data, isAdmin, babies: b.data ?? [] };
+      return { userId: u.user.id, email: u.user.email ?? "", profile: p.data, babies: b.data ?? [] };
     },
   });
 }
@@ -55,7 +50,7 @@ export function useAppDataQuery() {
 export function AppDataProvider({ data, children }: { data: NonNullable<ReturnType<typeof useAppDataQuery>["data"]>; children: ReactNode }) {
   const qc = useQueryClient();
   const [babyId, setBabyIdState] = useState<string | null>(null);
-  const premium = isPremiumProfile(data.profile, data.isAdmin);
+  const premium = isPremiumProfile(data.profile);
   const previousPremium = useRef(premium);
   useEffect(() => {
     if (previousPremium.current !== premium) {
@@ -77,8 +72,7 @@ export function AppDataProvider({ data, children }: { data: NonNullable<ReturnTy
       userId: data.userId,
       email: data.email,
       profile: data.profile,
-      premium: isPremiumProfile(data.profile, data.isAdmin),
-      isAdmin: data.isAdmin,
+      premium: isPremiumProfile(data.profile),
       babies: data.babies,
       baby,
       setBabyId,

@@ -30,7 +30,7 @@ function Section({ title, children, id }: { title: string; children: React.React
 }
 
 function Conta() {
-  const { profile, email, premium, isAdmin, babies, refresh, setBabyId } = useAppData();
+  const { profile, email, premium, babies, refresh, setBabyId } = useAppData();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const del = useServerFn(deleteMyAccount);
@@ -106,8 +106,8 @@ function Conta() {
           <div className="flex items-center gap-3">
             <span className={`grid h-11 w-11 place-items-center rounded-full ${premium ? "bg-peach text-peach-foreground" : "bg-muted text-muted-foreground"}`}><Crown className="h-5 w-5" aria-hidden /></span>
             <div>
-              <p className="font-semibold">{isAdmin ? s.account.adminLifetime : premium ? s.account.premium : s.account.free}</p>
-              {!isAdmin && premium && profile?.premium_until && <p className="text-xs text-muted-foreground">{s.account.premiumUntil(new Date(profile.premium_until).toLocaleDateString("pt-BR"))}</p>}
+              <p className="font-semibold">{premium ? s.account.premium : s.account.free}</p>
+              {premium && profile?.premium_until && <p className="text-xs text-muted-foreground">{s.account.premiumUntil(new Date(profile.premium_until).toLocaleDateString("pt-BR"))}</p>}
             </div>
           </div>
           {!premium && (
