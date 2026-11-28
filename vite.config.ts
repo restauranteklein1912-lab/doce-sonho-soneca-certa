@@ -10,6 +10,31 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    optimizeDeps: {
+      // Route components are split by TanStack. Discover their dependencies before
+      // the first sign-in instead of replacing optimized chunks mid-navigation.
+      entries: ["src/routes/**/*.tsx"],
+      include: [
+        "@supabase/supabase-js",
+        "@tanstack/react-query",
+        "@radix-ui/react-alert-dialog",
+        "@radix-ui/react-checkbox",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-label",
+        "@radix-ui/react-select",
+        "@radix-ui/react-slider",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "recharts",
+        "sonner",
+        "tailwind-merge",
+      ],
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

@@ -37,3 +37,4 @@ use the editor.
 - Link pending entitlements under the same email advisory lock on profile creation and through the self-only `reconcile_my_premium` RPC; this closes signup races without exposing payment rows.
 - Refresh app-data while waiting for payment and on window focus; reconcile pending purchases before reading the profile so access changes do not require signing in again.
 - Sleep reference table and schedule math live in `src/lib/sleep.ts` with tests next to it.
+- Pre-optimize browser dependencies across route files in Vite; lazy discovery during sign-in replaces chunks and can interrupt module loading.
