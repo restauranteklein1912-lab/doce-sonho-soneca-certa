@@ -17,11 +17,12 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated/app.admin'
+import { Route as AuthenticatedAppAlimentacaoRouteImport } from './routes/_authenticated/app.alimentacao'
 import { Route as AuthenticatedAppBibliotecaRouteImport } from './routes/_authenticated/app.biblioteca'
 import { Route as AuthenticatedAppContaRouteImport } from './routes/_authenticated/app.conta'
 import { Route as AuthenticatedAppCuidadorRouteImport } from './routes/_authenticated/app.cuidador'
 import { Route as AuthenticatedAppDiarioRouteImport } from './routes/_authenticated/app.diario'
-import { Route as AuthenticatedAppAlimentacaoRouteImport } from './routes/_authenticated/app.alimentacao'
 import { Route as AuthenticatedAppHoraDeDormirRouteImport } from './routes/_authenticated/app.hora-de-dormir'
 import { Route as AuthenticatedAppRelatoriosRouteImport } from './routes/_authenticated/app.relatorios'
 import { Route as AuthenticatedAppRotinaRouteImport } from './routes/_authenticated/app.rotina'
@@ -69,6 +70,17 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppAdminRoute = AuthenticatedAppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppAlimentacaoRoute =
+  AuthenticatedAppAlimentacaoRouteImport.update({
+    id: '/alimentacao',
+    path: '/alimentacao',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppBibliotecaRoute =
   AuthenticatedAppBibliotecaRouteImport.update({
     id: '/biblioteca',
@@ -86,11 +98,6 @@ const AuthenticatedAppCuidadorRoute =
     path: '/cuidador',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
-const AuthenticatedAppAlimentacaoRoute = AuthenticatedAppAlimentacaoRouteImport.update({
-  id: '/alimentacao',
-  path: '/alimentacao',
-  getParentRoute: () => AuthenticatedAppRoute,
-} as any)
 const AuthenticatedAppDiarioRoute = AuthenticatedAppDiarioRouteImport.update({
   id: '/diario',
   path: '/diario',
@@ -143,11 +150,12 @@ export interface FileRoutesByFullPath {
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
+  '/app/admin': typeof AuthenticatedAppAdminRoute
+  '/app/alimentacao': typeof AuthenticatedAppAlimentacaoRoute
   '/app/biblioteca': typeof AuthenticatedAppBibliotecaRouteWithChildren
   '/app/conta': typeof AuthenticatedAppContaRoute
   '/app/cuidador': typeof AuthenticatedAppCuidadorRoute
   '/app/diario': typeof AuthenticatedAppDiarioRoute
-  '/app/alimentacao': typeof AuthenticatedAppAlimentacaoRoute
   '/app/hora-de-dormir': typeof AuthenticatedAppHoraDeDormirRoute
   '/app/relatorios': typeof AuthenticatedAppRelatoriosRoute
   '/app/rotina': typeof AuthenticatedAppRotinaRoute
@@ -163,6 +171,8 @@ export interface FileRoutesByTo {
   '/criar-conta': typeof CriarContaRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/app/admin': typeof AuthenticatedAppAdminRoute
+  '/app/alimentacao': typeof AuthenticatedAppAlimentacaoRoute
   '/app/conta': typeof AuthenticatedAppContaRoute
   '/app/cuidador': typeof AuthenticatedAppCuidadorRoute
   '/app/diario': typeof AuthenticatedAppDiarioRoute
@@ -184,11 +194,12 @@ export interface FileRoutesById {
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
+  '/_authenticated/app/admin': typeof AuthenticatedAppAdminRoute
+  '/_authenticated/app/alimentacao': typeof AuthenticatedAppAlimentacaoRoute
   '/_authenticated/app/biblioteca': typeof AuthenticatedAppBibliotecaRouteWithChildren
   '/_authenticated/app/conta': typeof AuthenticatedAppContaRoute
   '/_authenticated/app/cuidador': typeof AuthenticatedAppCuidadorRoute
   '/_authenticated/app/diario': typeof AuthenticatedAppDiarioRoute
-  '/_authenticated/app/alimentacao': typeof AuthenticatedAppAlimentacaoRoute
   '/_authenticated/app/hora-de-dormir': typeof AuthenticatedAppHoraDeDormirRoute
   '/_authenticated/app/relatorios': typeof AuthenticatedAppRelatoriosRoute
   '/_authenticated/app/rotina': typeof AuthenticatedAppRotinaRoute
@@ -207,11 +218,12 @@ export interface FileRouteTypes {
     | '/entrar'
     | '/redefinir-senha'
     | '/app'
+    | '/app/admin'
+    | '/app/alimentacao'
     | '/app/biblioteca'
     | '/app/conta'
     | '/app/cuidador'
     | '/app/diario'
-    | '/app/alimentacao'
     | '/app/hora-de-dormir'
     | '/app/relatorios'
     | '/app/rotina'
@@ -227,6 +239,8 @@ export interface FileRouteTypes {
     | '/criar-conta'
     | '/entrar'
     | '/redefinir-senha'
+    | '/app/admin'
+    | '/app/alimentacao'
     | '/app/conta'
     | '/app/cuidador'
     | '/app/diario'
@@ -247,11 +261,12 @@ export interface FileRouteTypes {
     | '/entrar'
     | '/redefinir-senha'
     | '/_authenticated/app'
+    | '/_authenticated/app/admin'
+    | '/_authenticated/app/alimentacao'
     | '/_authenticated/app/biblioteca'
     | '/_authenticated/app/conta'
     | '/_authenticated/app/cuidador'
     | '/_authenticated/app/diario'
-    | '/_authenticated/app/alimentacao'
     | '/_authenticated/app/hora-de-dormir'
     | '/_authenticated/app/relatorios'
     | '/_authenticated/app/rotina'
@@ -330,6 +345,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/admin': {
+      id: '/_authenticated/app/admin'
+      path: '/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AuthenticatedAppAdminRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/alimentacao': {
+      id: '/_authenticated/app/alimentacao'
+      path: '/alimentacao'
+      fullPath: '/app/alimentacao'
+      preLoaderRoute: typeof AuthenticatedAppAlimentacaoRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/biblioteca': {
       id: '/_authenticated/app/biblioteca'
       path: '/biblioteca'
@@ -349,13 +378,6 @@ declare module '@tanstack/react-router' {
       path: '/cuidador'
       fullPath: '/app/cuidador'
       preLoaderRoute: typeof AuthenticatedAppCuidadorRouteImport
-      parentRoute: typeof AuthenticatedAppRoute
-    }
-    '/_authenticated/app/alimentacao': {
-      id: '/_authenticated/app/alimentacao'
-      path: '/alimentacao'
-      fullPath: '/app/alimentacao'
-      preLoaderRoute: typeof AuthenticatedAppAlimentacaoRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/app/diario': {
@@ -434,11 +456,12 @@ const AuthenticatedAppBibliotecaRouteWithChildren =
   )
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAdminRoute: typeof AuthenticatedAppAdminRoute
+  AuthenticatedAppAlimentacaoRoute: typeof AuthenticatedAppAlimentacaoRoute
   AuthenticatedAppBibliotecaRoute: typeof AuthenticatedAppBibliotecaRouteWithChildren
   AuthenticatedAppContaRoute: typeof AuthenticatedAppContaRoute
   AuthenticatedAppCuidadorRoute: typeof AuthenticatedAppCuidadorRoute
   AuthenticatedAppDiarioRoute: typeof AuthenticatedAppDiarioRoute
-  AuthenticatedAppAlimentacaoRoute: typeof AuthenticatedAppAlimentacaoRoute
   AuthenticatedAppHoraDeDormirRoute: typeof AuthenticatedAppHoraDeDormirRoute
   AuthenticatedAppRelatoriosRoute: typeof AuthenticatedAppRelatoriosRoute
   AuthenticatedAppRotinaRoute: typeof AuthenticatedAppRotinaRoute
@@ -447,11 +470,12 @@ interface AuthenticatedAppRouteChildren {
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAdminRoute: AuthenticatedAppAdminRoute,
+  AuthenticatedAppAlimentacaoRoute: AuthenticatedAppAlimentacaoRoute,
   AuthenticatedAppBibliotecaRoute: AuthenticatedAppBibliotecaRouteWithChildren,
   AuthenticatedAppContaRoute: AuthenticatedAppContaRoute,
   AuthenticatedAppCuidadorRoute: AuthenticatedAppCuidadorRoute,
   AuthenticatedAppDiarioRoute: AuthenticatedAppDiarioRoute,
-  AuthenticatedAppAlimentacaoRoute: AuthenticatedAppAlimentacaoRoute,
   AuthenticatedAppHoraDeDormirRoute: AuthenticatedAppHoraDeDormirRoute,
   AuthenticatedAppRelatoriosRoute: AuthenticatedAppRelatoriosRoute,
   AuthenticatedAppRotinaRoute: AuthenticatedAppRotinaRoute,

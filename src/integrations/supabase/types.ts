@@ -160,6 +160,65 @@ export type Database = {
         }
         Relationships: []
       }
+      feeding_logs: {
+        Row: {
+          amount_ml: number | null
+          baby_id: string
+          breast_side: string | null
+          created_at: string
+          duration_minutes: number | null
+          food: string | null
+          id: string
+          kind: string
+          left_minutes: number | null
+          notes: string | null
+          reaction: string | null
+          right_minutes: number | null
+          started_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_ml?: number | null
+          baby_id: string
+          breast_side?: string | null
+          created_at?: string
+          duration_minutes?: number | null
+          food?: string | null
+          id?: string
+          kind: string
+          left_minutes?: number | null
+          notes?: string | null
+          reaction?: string | null
+          right_minutes?: number | null
+          started_at?: string
+          user_id?: string
+        }
+        Update: {
+          amount_ml?: number | null
+          baby_id?: string
+          breast_side?: string | null
+          created_at?: string
+          duration_minutes?: number | null
+          food?: string | null
+          id?: string
+          kind?: string
+          left_minutes?: number | null
+          notes?: string | null
+          reaction?: string | null
+          right_minutes?: number | null
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feeding_logs_baby_id_fkey"
+            columns: ["baby_id"]
+            isOneToOne: false
+            referencedRelation: "babies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       hotmart_events: {
         Row: {
           action: string

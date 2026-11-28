@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Apple, BarChart3, BookOpen, CalendarClock, Heart, Home, ListChecks, Menu, Music, NotebookPen, UserRound } from "lucide-react";
+import { Apple, BarChart3, BookOpen, CalendarClock, Heart, Home, ListChecks, Menu, Music, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
 import { AppDataProvider, useAppData, useAppDataQuery } from "@/lib/app-data";
 import { Logo } from "@/components/app/Logo";
 import { Disclaimer } from "@/components/app/Footer";
@@ -42,8 +42,9 @@ function AppLayout() {
 }
 
 function Shell() {
-  const { premium, babies, setBabyId, refresh } = useAppData();
+  const { premium, isAdmin, babies, setBabyId, refresh } = useAppData();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const navItems = isAdmin ? [...NAV, { to: "/app/admin" as const, label: s.nav.admin, icon: ShieldCheck }] : NAV;
   if (!premium && !pathname.startsWith("/app/conta")) {
     return <SubscriptionGate />;
   }
@@ -70,7 +71,7 @@ function Shell() {
           <BabySwitcher />
         </div>
         <nav aria-label="Principal" className="mx-auto hidden max-w-5xl gap-1 overflow-x-auto px-4 pb-2 md:flex">
-          {NAV.map((n) => (
+          {navItems.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: "exact" in n }}
               className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
               <n.icon className="h-4 w-4" aria-hidden /> {n.label}
@@ -82,7 +83,7 @@ function Shell() {
         <Outlet />
       </main>
       <Disclaimer className="pb-28 md:pb-6" />
-      <MobileNav />
+      <MobileNav items={navItems} />
     </div>
   );
 }
@@ -102,11 +103,11 @@ function BabySwitcher() {
   );
 }
 
-function MobileNav() {
+function MobileNav({ items }: { items: readonly { to: string; label: string; icon: typeof Home; exact?: boolean }[] }) {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (r) => r.location.pathname });
-  const main = NAV.slice(0, 4);
-  const rest = NAV.slice(4);
+  const main = items.slice(0, 4);
+  const rest = items.slice(4);
   const restActive = rest.some((r) => path.startsWith(r.to));
   return (
     <>
