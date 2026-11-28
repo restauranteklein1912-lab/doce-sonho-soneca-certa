@@ -145,6 +145,15 @@ fbq('track', 'PageView');`,
           />
         </noscript>
         {children}
+        <footer className="border-t border-border bg-muted/50 px-5 py-5 text-center text-sm text-muted-foreground">
+          Precisa de ajuda?{" "}
+          <a
+            href="mailto:suportekleumi@gmail.com"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            suportekleumi@gmail.com
+          </a>
+        </footer>
         <Scripts />
       </body>
     </html>
